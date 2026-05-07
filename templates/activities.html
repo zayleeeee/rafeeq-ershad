@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-page">
+
+    <div>
+        <div class="eyebrow" data-i18n="guidanceActivities">
+            Guidance activities
+        </div>
+
+        <h1 data-i18n="guidanceActivities">
+            Guidance Activities
+        </h1>
+
+        <p data-i18n="activitiesText">
+            Add awareness programs and guidance sessions.
+        </p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <label>
+            <span data-i18n="title">Title</span>
+            <input name="title" required>
+        </label>
+
+        <label>
+            <span data-i18n="date">Date</span>
+            <input type="date" name="activity_date" required>
+        </label>
+
+        <label>
+            <span data-i18n="targetGroup">Target group</span>
+            <input name="target_group" required>
+        </label>
+
+        <label>
+            <span data-i18n="topic">Topic</span>
+            <input name="topic" required>
+        </label>
+
+        <label>
+            <span data-i18n="status">Status</span>
+            <select name="status">
+                <option>Planned</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="description">Description</span>
+            <textarea name="description" rows="4"></textarea>
+        </label>
+
+        <button class="btn primary full" data-i18n="addActivity">
+            Add Activity
+        </button>
+
+    </form>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="activitiesBoard">
+        Activities Board
+    </h2>
+
+    <div class="activity-grid">
+        {% for row in rows %}
+            <div class="activity">
+                <span>{{ row.activity_date }}</span>
+                <h3>{{ row.title }}</h3>
+                <p>{{ row.topic }} | {{ row.target_group }}</p>
+                <b>{{ row.status }}</b>
+                <p>{{ row.description }}</p>
+            </div>
+        {% else %}
+            <p class="muted" data-i18n="noActivities">
+                No activities yet.
+            </p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

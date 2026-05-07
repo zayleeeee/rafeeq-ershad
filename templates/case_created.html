@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="success">
+
+    <div class="mascot small">
+        <div class="mascot-ear left"></div>
+        <div class="mascot-ear right"></div>
+
+        <div class="mascot-face">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+            <div class="blush left-blush"></div>
+            <div class="blush right-blush"></div>
+            <div class="smile"></div>
+        </div>
+    </div>
+
+    <h1 data-i18n="caseIdIs">
+        Your Case ID is
+    </h1>
+
+    <div class="caseid">
+        {{ case_id }}
+    </div>
+
+    <p data-i18n="saveId">
+        Save this ID. You will use it for chat and feedback.
+    </p>
+
+    <a class="btn primary"
+       href="{{ url_for('case_chat', case_id=case_id) }}"
+       data-i18n="openChat">
+        Open Chat
+    </a>
+
+</section>
+
+{% endblock %}

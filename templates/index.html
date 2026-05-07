@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="home">
+
+    <div class="eyebrow" data-i18n="homeEyebrow">
+        Smart school counseling system
+    </div>
+
+    <h1 data-i18n="homeTitle">
+        A safe bridge between students and the counselor.
+    </h1>
+
+    <div class="mascot big">
+        <div class="mascot-ear left"></div>
+        <div class="mascot-ear right"></div>
+
+        <div class="mascot-face">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+            <div class="blush left-blush"></div>
+            <div class="blush right-blush"></div>
+            <div class="smile"></div>
+        </div>
+    </div>
+
+    <p data-i18n="homeText">
+        Rafeeq Ershad helps students request support, chat using a case ID, book appointments, and give feedback. 
+        It also helps the counselor organize cases, protect privacy, manage schedules, receive teacher referrals, 
+        and export reliable PDF reports.
+    </p>
+
+    <div class="actions">
+        <a class="btn primary" href="{{ url_for('student_request') }}" data-i18n="submitCounseling">
+            Submit Counseling Request
+        </a>
+
+        <a class="btn ghost" href="{{ url_for('chat_entry') }}" data-i18n="enterChat">
+            Enter Case Chat
+        </a>
+
+        <a class="btn ghost" href="{{ url_for('appointments') }}" data-i18n="bookAppointment">
+            Book Appointment
+        </a>
+    </div>
+
+    <div class="sub">
+        <a href="{{ url_for('teacher_referral') }}" data-i18n="teacherReferralLower">
+            Teacher referral
+        </a>
+        •
+        <a href="{{ url_for('feedback') }}" data-i18n="sessionFeedback">
+            Session feedback
+        </a>
+        •
+        <a href="{{ url_for('login') }}" data-i18n="staffLoginLower">
+            Staff login
+        </a>
+    </div>
+
+</section>
+
+<section class="grid3">
+
+    <div class="card">
+        <h3 data-i18n="privacyFirst">Privacy first</h3>
+        <p data-i18n="privacyFirstText">
+            Private cases stay with the counselor and are hidden from administration reports.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="workflowTitle">Full guidance workflow</h3>
+        <p data-i18n="workflowText">
+            Cases, chats, schedule, appointments, referrals, feedback, activities, solutions, reports, and archives.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="realUse">Real school use</h3>
+        <p data-i18n="realUseText">
+            Students request suitable times while the counselor controls availability.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

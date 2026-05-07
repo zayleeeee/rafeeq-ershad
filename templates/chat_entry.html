@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="login">
+
+    <div class="box">
+
+        <div class="eyebrow" data-i18n="caseChat">
+            Case chat
+        </div>
+
+        <h1 data-i18n="enterCaseId">
+            Enter Case ID
+        </h1>
+
+        <form method="POST">
+
+            <label>
+                <span data-i18n="caseId">Case ID</span>
+                <input name="case_id" placeholder="RFQ-ABC123" required>
+            </label>
+
+            <button class="btn primary full" data-i18n="openChat">
+                Open Chat
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

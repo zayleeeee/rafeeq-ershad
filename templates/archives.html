@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-head">
+
+    <div>
+        <div class="eyebrow" data-i18n="archives">
+            Archives
+        </div>
+
+        <h1 data-i18n="schoolYearArchives">
+            School year archives
+        </h1>
+
+        <p data-i18n="schoolYearText">
+            Export a complete reliable PDF for the selected school year.
+        </p>
+    </div>
+
+</section>
+
+<section class="grid3 report-options">
+
+    {% for y in years %}
+
+        <a class="card report-card"
+           href="{{ url_for('archives_pdf', year=y) }}">
+
+            <h3>{{ y }}</h3>
+
+            <p>
+                {% if y == current_year %}
+                    <span data-i18n="currentYear">
+                        Current school year
+                    </span>
+                {% else %}
+                    <span data-i18n="exportArchive">
+                        Export archive
+                    </span>
+                {% endif %}
+            </p>
+
+        </a>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

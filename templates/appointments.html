@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-head">
+
+    <div>
+        <div class="eyebrow" data-i18n="appointments">
+            Appointments
+        </div>
+
+        <h1 data-i18n="chooseTime">
+            Choose a counseling time
+        </h1>
+
+        <p data-i18n="slotColors">
+            Green = free, yellow = maybe, red = busy.
+        </p>
+    </div>
+
+</section>
+
+<section class="schedule-wrap">
+
+    <div class="schedule-grid">
+
+        <div class="cell head"></div>
+
+        {% for day in days %}
+            <div class="cell head">{{ day }}</div>
+        {% endfor %}
+
+        {% for period in periods %}
+
+            <div class="cell period">{{ period }}</div>
+
+            {% for day in days %}
+                {% set slot = slots | selectattr('day_name','equalto',day) | selectattr('period_name','equalto',period) | list | first %}
+
+                <label class="cell slot {{ slot.slot_status }}">
+
+                    <input 
+                        type="radio" 
+                        name="visual_slot" 
+                        data-slot-id="{{ slot.id }}"
+                        {% if slot.slot_status == 'busy' %}disabled{% endif %}
+                    >
+
+                    <b>{{ slot.slot_status | capitalize }}</b>
+
+                    {% if slot.note %}
+                        <small>{{ slot.note }}</small>
+                    {% endif %}
+
+                </label>
+
+            {% endfor %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="form-page compact">
+
+    <div>
+        <h2 data-i18n="requestAppointment">
+            Request appointment
+        </h2>
+
+        <p data-i18n="clickSlot">
+            Click a green/yellow slot first.
+        </p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <input type="hidden" name="slot_id" id="slotIdInput">
+
+        <label>
+            <span data-i18n="caseId">Case ID</span>
+            <small data-i18n="optional">(optional)</small>
+            <input name="case_id">
+        </label>
+
+        <label>
+            <span data-i18n="studentName">Student name</span>
+            <small data-i18n="optional">(optional)</small>
+            <input name="student_name">
+        </label>
+
+        <label>
+            <span data-i18n="reason">Reason</span>
+            <textarea name="reason" rows="4"></textarea>
+        </label>
+
+        <button class="btn primary full" data-i18n="requestAppointmentBtn">
+            Request Appointment
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

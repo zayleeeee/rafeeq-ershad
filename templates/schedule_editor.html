@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-head">
+    
+    <div>
+        <div class="eyebrow" data-i18n="counselorSchedule">
+            Counselor schedule
+        </div>
+
+        <h1 data-i18n="editAvailability">
+            Edit availability
+        </h1>
+
+        <p data-i18n="scheduleText">
+            Students can request green or yellow slots only.
+        </p>
+    </div>
+
+</section>
+
+<form method="POST">
+
+    <section class="schedule-wrap">
+
+        <div class="schedule-grid editor">
+
+            <div class="cell head"></div>
+
+            {% for day in days %}
+                <div class="cell head">{{ day }}</div>
+            {% endfor %}
+
+            {% for period in periods %}
+
+                <div class="cell period">{{ period }}</div>
+
+                {% for day in days %}
+                    {% set slot = slots | selectattr('day_name','equalto',day) | selectattr('period_name','equalto',period) | list | first %}
+
+                    <div class="cell slot {{ slot.slot_status }}">
+
+                        <select name="status_{{ slot.id }}">
+                            <option value="free" {% if slot.slot_status == 'free' %}selected{% endif %}>Free</option>
+                            <option value="maybe" {% if slot.slot_status == 'maybe' %}selected{% endif %}>Maybe</option>
+                            <option value="busy" {% if slot.slot_status == 'busy' %}selected{% endif %}>Busy</option>
+                        </select>
+
+                        <input 
+                            name="note_{{ slot.id }}" 
+                            value="{{ slot.note }}" 
+                            placeholder="Note"
+                        >
+
+                    </div>
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <button class="btn primary save" data-i18n="saveSchedule">
+        Save Schedule
+    </button>
+
+</form>
+
+{% endblock %}

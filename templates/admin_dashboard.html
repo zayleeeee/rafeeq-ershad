@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block content %}<section class="dashboard-head"><div><div class="eyebrow" data-i18n="adminSafeView">Administration safe view</div><h1 data-i18n="nonPrivateSummary">Non-private guidance summary</h1><p data-i18n="adminText">Administration only sees safe, non-private information.</p></div><a class="btn primary" href="{{ url_for('reports_page') }}" data-i18n="pdfReports">PDF Reports</a></section><section class="stats-grid"><div class="stat"><span data-i18n="visibleCases">Visible Cases</span><b>{{stats.visible_cases}}</b></div><div class="stat"><span data-i18n="privateCasesHidden">Private Cases Hidden</span><b>{{stats.hidden_cases}}</b></div><div class="stat"><span data-i18n="visibleRefs">Visible Referrals</span><b>{{stats.visible_refs}}</b></div><div class="stat"><span data-i18n="activities">Activities</span><b>{{stats.activities}}</b></div></section>
+<section class="panel top-problems-panel">
+    <div class="panel-head">
+        <div>
+            <h2>Top Problems in School</h2>
+            <p class="muted">This uses only non-private cases that administration is allowed to view.</p>
+        </div>
+    </div>
+
+    {% if top_problem_insights %}
+        <div class="problem-list">
+            {% for problem in top_problem_insights %}
+                <div class="problem-row">
+                    <div class="problem-info">
+                        <strong>{{ problem.case_type }}</strong>
+                        <span>{{ problem.total }} cases • {{ problem.percentage }}%</span>
+                    </div>
+                    <div class="problem-bar">
+                        <span style="width: {{ problem.percentage }}%;"></span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No visible case data yet.</p>
+    {% endif %}
+</section>
+
+<section class="dashboard-grid"><div class="chart"><h3 data-i18n="visibleCasesByType">Visible Cases by Type</h3><canvas id="typeChart"></canvas></div><div class="chart"><h3 data-i18n="visibleCasesByStatus">Visible Cases by Status</h3><canvas id="statusChart"></canvas></div></section><section class="panel"><h2 data-i18n="visibleStudentCases">Visible Student Cases</h2><div class="list">{% for case in cases %}<div class="item"><b>{{case.case_id}} | {{case.title}}</b><p>{{case.case_type}} | {{case.status}} | {{case.created_at}}</p></div>{% else %}<p class="muted" data-i18n="noNonPrivateCases">No non-private cases.</p>{% endfor %}</div></section><section class="panel"><h2 data-i18n="visibleTeacherReferrals">Visible Teacher Referrals</h2><div class="list">{% for ref in refs %}<div class="item"><b>#{{ref.id}} | {{ref.title}}</b><p>{{ref.case_type}} | {{ref.urgency}} | {{ref.status}}</p></div>{% else %}<p class="muted" data-i18n="noNonPrivateReferrals">No non-private referrals.</p>{% endfor %}</div></section><section class="panel"><h2 data-i18n="guidanceActivities">Guidance Activities</h2><div class="activity-grid">{% for row in acts %}<div class="activity"><span>{{row.activity_date}}</span><h3>{{row.title}}</h3><p>{{row.topic}} | {{row.target_group}}</p><b>{{row.status}}</b></div>{% else %}<p class="muted" data-i18n="noActivities">No activities yet.</p>{% endfor %}</div></section>{% endblock %}

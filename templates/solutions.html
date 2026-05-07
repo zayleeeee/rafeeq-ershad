@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-page">
+
+    <div>
+        <div class="eyebrow" data-i18n="counselorResources">
+            Counselor resources
+        </div>
+
+        <h1 data-i18n="solutionsLibrary">
+            Solutions Library
+        </h1>
+
+        <p data-i18n="solutionsText">
+            Add steps, research notes, and strategies for different problem types.
+        </p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <label>
+            <span data-i18n="title">Title</span>
+            <input name="title" required>
+        </label>
+
+        <label>
+            <span data-i18n="problemType">Problem type</span>
+            <select name="case_type">
+                {% for t in case_types %}
+                    <option>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="stepsGuidance">Steps / guidance</span>
+            <textarea name="content" rows="7" required></textarea>
+        </label>
+
+        <label>
+            <span data-i18n="sourceNote">Research/source note</span>
+            <input name="source_note">
+        </label>
+
+        <button class="btn primary full" data-i18n="addSolution">
+            Add Solution
+        </button>
+
+    </form>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="savedSolutions">Saved Solutions</h2>
+
+    <div class="list">
+        {% for row in rows %}
+            <div class="item">
+                <b>{{ row.title }} | {{ row.case_type }}</b>
+
+                <p>{{ row.content }}</p>
+
+                <p class="muted">{{ row.source_note }}</p>
+            </div>
+        {% else %}
+            <p class="muted" data-i18n="noSolutions">
+                No solutions yet.
+            </p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

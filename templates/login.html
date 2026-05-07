@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="login">
+
+    <div class="box">
+
+        <div class="eyebrow" data-i18n="staffAccess">
+            Staff access
+        </div>
+
+        <h1 data-i18n="login">
+            Login
+        </h1>
+
+        <p data-i18n="loginText">
+            Counselor sees private records. Administration only sees non-private summaries.
+        </p>
+
+        <form method="POST">
+
+            <label>
+                <span data-i18n="role">Role</span>
+                <select name="role">
+                    <option value="counselor">Counselor</option>
+                    <option value="admin">Administration</option>
+                </select>
+            </label>
+
+            <label>
+                <span data-i18n="username">Username</span>
+                <input name="username" required>
+            </label>
+
+            <label>
+                <span data-i18n="password">Password</span>
+                <input type="password" name="password" required>
+            </label>
+
+            <button class="btn primary full" data-i18n="login">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

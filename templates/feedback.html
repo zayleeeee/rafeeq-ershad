@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-page">
+
+    <div>
+        <div class="eyebrow" data-i18n="studentFeedback">
+            Student feedback
+        </div>
+
+        <h1 data-i18n="didHelp">
+            Did the session help?
+        </h1>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <label>
+            <span data-i18n="caseId">Case ID</span>
+            <input name="case_id" required>
+        </label>
+
+        <label>
+            <span data-i18n="rating">Rating</span>
+            <select name="rating">
+                <option value="5">5 Very helpful</option>
+                <option value="4">4 Helpful</option>
+                <option value="3">3 Okay</option>
+                <option value="2">2 Not much</option>
+                <option value="1">1 Did not help</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="benefit">Did you benefit?</span>
+            <select name="helped" required>
+                <option value="" data-i18n="choose">Choose</option>
+                <option>Yes</option>
+                <option>Partly</option>
+                <option>No</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="comment">Comment</span>
+            <textarea name="comment" rows="4"></textarea>
+        </label>
+
+        <button class="btn primary full" data-i18n="sendFeedback">
+            Send Feedback
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

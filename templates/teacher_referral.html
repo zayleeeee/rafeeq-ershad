@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-page">
+    <div>
+        <div class="eyebrow" data-i18n="teacherSide">Teacher side</div>
+        <h1 data-i18n="teacherReferralTitle">Submit a teacher referral</h1>
+        <p data-i18n="teacherReferralText">No teacher login. The teacher only enters their ID.</p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <label>
+            <span data-i18n="teacherId">Teacher ID</span>
+            <input name="teacher_id" required>
+        </label>
+
+        <label>
+            <span data-i18n="studentName">Student name</span>
+            <small data-i18n="ifKnown">(if known)</small>
+            <input name="student_name">
+        </label>
+
+        <label>
+            <span data-i18n="referralTitle">Referral title</span>
+            <input name="title" required>
+        </label>
+
+        <label>
+            <span data-i18n="problemType">Problem type</span>
+            <select name="case_type">
+                {% for t in case_types %}
+                    <option>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="urgency">Urgency</span>
+            <select name="urgency">
+                <option>Normal</option>
+                <option>Needs Follow-up</option>
+                <option>Urgent</option>
+            </select>
+        </label>
+
+        <label>
+            <span data-i18n="description">Description</span>
+            <textarea name="description" rows="6" required></textarea>
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="is_private" checked>
+            <span data-i18n="keepPrivate">Keep private from administration</span>
+        </label>
+
+        <button class="btn primary full" data-i18n="sendReferral">Send Referral</button>
+
+    </form>
+</section>
+
+{% endblock %}

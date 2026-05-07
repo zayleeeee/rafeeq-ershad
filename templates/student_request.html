@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-page">
+    
+    <div>
+        <div class="eyebrow" data-i18n="studentSide">Student side</div>
+
+        <h1 data-i18n="studentRequestTitle">
+            Submit a counseling request
+        </h1>
+
+        <p data-i18n="studentRequestText">
+            You may keep your name empty. Save your Case ID after submitting.
+        </p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        <label>
+            <span data-i18n="studentName">Student name</span>
+            <small data-i18n="optional">(optional)</small>
+            <input name="student_name">
+        </label>
+
+        <label data-i18n-wrap>
+            <span data-i18n="requestTitle">Request title</span>
+            <input name="title" required>
+        </label>
+
+        <label>
+            <span data-i18n="explainNeed">Explain what you need</span>
+            <textarea name="description" rows="7" required></textarea>
+        </label>
+
+        <div class="note" data-i18n="caseIdNote">
+            Your request receives a private Case ID for chat and follow-up.
+        </div>
+
+        <button class="btn primary full" data-i18n="createCase">
+            Create Case
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

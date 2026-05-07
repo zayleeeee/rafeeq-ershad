@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard-head">
+
+    <div>
+        <div class="eyebrow" data-i18n="counselorDashboard">
+            Counselor dashboard
+        </div>
+
+        <h1 data-i18n="commandCenter">
+            Counseling Command Center
+        </h1>
+
+        <p data-i18n="commandText">
+            Manage cases, privacy, chats, referrals, appointments, reports, archives, and feedback.
+        </p>
+    </div>
+
+    <a class="btn primary" href="{{ url_for('reports_page') }}" data-i18n="pdfReports">
+        PDF Reports
+    </a>
+
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat">
+        <span data-i18n="totalCases">Total Cases</span>
+        <b>{{ stats.total_cases }}</b>
+    </div>
+
+    <div class="stat">
+        <span data-i18n="appointments">Appointments</span>
+        <b>{{ stats.total_appts }}</b>
+    </div>
+
+    <div class="stat">
+        <span data-i18n="teacherReferrals">Teacher Referrals</span>
+        <b>{{ stats.total_referrals }}</b>
+    </div>
+
+    <div class="stat">
+        <span data-i18n="privateCases">Private Cases</span>
+        <b>{{ stats.private_cases }}</b>
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="chart">
+        <h3 data-i18n="casesByType">Cases by Type</h3>
+        <canvas id="typeChart"></canvas>
+    </div>
+
+    <div class="chart">
+        <h3 data-i18n="casesByStatus">Cases by Status</h3>
+        <canvas id="statusChart"></canvas>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="studentCases">Student Cases</h2>
+
+    <div class="list">
+        {% for case in cases %}
+
+            <div class="item">
+
+                <div class="top">
+                    <div>
+                        <b>{{ case.case_id }} | {{ case.title }}</b>
+                        <p>
+                            {{ case.created_at }} |
+                            {{ 'Private' if case.is_private else 'Visible to admin' }}
+                        </p>
+                    </div>
+
+                    <a class="btn ghost small"
+                       href="{{ url_for('case_chat', case_id=case.case_id) }}"
+                       data-i18n="chat">
+                        Chat
+                    </a>
+                </div>
+
+                <p>{{ case.description }}</p>
+
+                <form method="POST"
+                      action="{{ url_for('update_case', case_id=case.case_id) }}"
+                      class="edit">
+
+                    <select name="case_type">
+                        {% for t in case_types %}
+                            <option {% if case.case_type == t %}selected{% endif %}>
+                                {{ t }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="status">
+                        {% for s in statuses %}
+                            <option {% if case.status == s %}selected{% endif %}>
+                                {{ s }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label class="check">
+                        <input type="checkbox" name="is_private"
+                               {% if case.is_private %}checked{% endif %}>
+                        <span data-i18n="private">Private</span>
+                    </label>
+
+                    <input name="counselor_note"
+                           value="{{ case.counselor_note }}"
+                           placeholder="Counselor note">
+
+                    <button class="btn primary small" data-i18n="save">
+                        Save
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+            <p class="muted" data-i18n="noCases">No cases yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="teacherReferrals">Teacher Referrals</h2>
+
+    <div class="list">
+        {% for ref in refs %}
+
+            <div class="item">
+
+                <b>#{{ ref.id }} | {{ ref.title }}</b>
+
+                <p>
+                    Teacher {{ ref.teacher_id }} |
+                    {{ ref.urgency }} |
+                    {{ ref.created_at }}
+                </p>
+
+                <p>{{ ref.description }}</p>
+
+                <form method="POST"
+                      action="{{ url_for('update_referral', rid=ref.id) }}"
+                      class="edit">
+
+                    <select name="status">
+                        <option>New</option>
+                        <option>In Review</option>
+                        <option>Resolved</option>
+                    </select>
+
+                    <label class="check">
+                        <input type="checkbox" name="is_private"
+                               {% if ref.is_private %}checked{% endif %}>
+                        <span data-i18n="private">Private</span>
+                    </label>
+
+                    <input name="counselor_note"
+                           value="{{ ref.counselor_note }}"
+                           placeholder="Counselor note">
+
+                    <button class="btn primary small" data-i18n="save">
+                        Save
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+            <p class="muted" data-i18n="noReferrals">No referrals yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="appointments">Appointments</h2>
+
+    <div class="list">
+        {% for appt in appts %}
+
+            <div class="item">
+
+                <b>{{ appt.day_name }} | {{ appt.period_name }}</b>
+
+                <p>
+                    {{ appt.reason }} |
+                    Case: {{ appt.case_id or 'No case ID' }}
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('update_appointment', aid=appt.id) }}"
+                      class="edit">
+
+                    <select name="status">
+                        {% for s in appt_statuses %}
+                            <option {% if appt.status == s %}selected{% endif %}>
+                                {{ s }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <input name="counselor_note"
+                           value="{{ appt.counselor_note }}"
+                           placeholder="Appointment note">
+
+                    <button class="btn primary small" data-i18n="save">
+                        Save
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+            <p class="muted" data-i18n="noAppointments">No appointments yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2 data-i18n="recentFeedback">Recent Feedback</h2>
+
+    <div class="list">
+        {% for fb in fbs %}
+
+            <div class="item">
+                <b>{{ fb.case_id }} | {{ fb.rating }}/5 | {{ fb.helped }}</b>
+                <p>{{ fb.comment or 'No comment.' }}</p>
+            </div>
+
+        {% else %}
+            <p class="muted" data-i18n="noFeedback">No feedback yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

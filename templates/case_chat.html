@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-head">
+
+    <div>
+        <div class="eyebrow" data-i18n="caseChat">
+            Case chat
+        </div>
+
+        <h1>{{ case.case_id }}</h1>
+        <p>{{ case.title }}</p>
+    </div>
+
+    {% if session.get('role') == 'counselor' %}
+        <a class="btn ghost"
+           href="{{ url_for('counselor_dashboard') }}"
+           data-i18n="back">
+            Back
+        </a>
+    {% endif %}
+
+</section>
+
+<section class="chatbox">
+
+    {% for msg in messages %}
+        <div class="msg {{ msg.sender }}">
+            
+            <strong>
+                {{ 'Counselor' if msg.sender == 'counselor' else 'Student' }}
+            </strong>
+
+            <p>{{ msg.message }}</p>
+
+            <span>{{ msg.created_at }}</span>
+
+        </div>
+    {% endfor %}
+
+</section>
+
+<form method="POST" class="chat-form">
+
+    <input 
+        name="message" 
+        placeholder="Write your message..." 
+        required 
+        data-i18n-placeholder="writeMessage"
+    >
+
+    <button class="btn primary" data-i18n="send">
+        Send
+    </button>
+
+</form>
+
+{% endblock %}

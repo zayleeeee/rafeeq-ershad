@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-head">
+    
+    <div>
+        <div class="eyebrow" data-i18n="pdfReports">
+            PDF Reports
+        </div>
+
+        <h1 data-i18n="exportReliableReports">
+            Export reliable PDF reports
+        </h1>
+
+        <p data-i18n="reportText">
+            Choose the time range. PDFs include charts, totals, and detailed report tables.
+        </p>
+    </div>
+
+</section>
+
+<section class="grid3 report-options">
+
+    <a class="card report-card" href="{{ url_for('reports_pdf', range='today') }}">
+        <h3 data-i18n="today">Today</h3>
+        <p data-i18n="todayText">Export today's records.</p>
+    </a>
+
+    <a class="card report-card" href="{{ url_for('reports_pdf', range='week') }}">
+        <h3 data-i18n="lastWeek">Last week</h3>
+        <p data-i18n="lastWeekText">Export the last 7 days.</p>
+    </a>
+
+    <a class="card report-card" href="{{ url_for('reports_pdf', range='2weeks') }}">
+        <h3 data-i18n="last2Weeks">Last 2 weeks</h3>
+        <p data-i18n="last2WeeksText">Export the last 14 days.</p>
+    </a>
+
+    <a class="card report-card" href="{{ url_for('reports_pdf', range='month') }}">
+        <h3 data-i18n="lastMonth">Last month</h3>
+        <p data-i18n="lastMonthText">Export the last 30 days.</p>
+    </a>
+
+    <a class="card report-card" href="{{ url_for('reports_pdf', range='all') }}">
+        <h3 data-i18n="allRecords">All records</h3>
+        <p data-i18n="allRecordsText">
+            Export everything available for your role.
+        </p>
+    </a>
+
+    <a class="card report-card" href="{{ url_for('archives') }}">
+        <h3 data-i18n="schoolArchives">School year archives</h3>
+        <p data-i18n="archiveText">
+            Export end-of-year archive PDFs.
+        </p>
+    </a>
+
+</section>
+
+{% endblock %}
